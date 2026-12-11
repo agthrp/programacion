@@ -1,0 +1,150 @@
+import java.util.Scanner;
+
+public class App {
+
+    public static void main(String[] args) throws Exception {
+        final int TAMAÑO_REGISTRO = 8;
+
+        // Arrays paralelos (Nivel inicial: tipos básicos)
+        int[] codigos = new int[TAMAÑO_REGISTRO];
+        String[] dnis = inicializa(TAMAÑO_REGISTRO);
+        String[] descripciones = inicializa(TAMAÑO_REGISTRO);
+        boolean[] finalizadas = new boolean[TAMAÑO_REGISTRO];
+        String[] observaciones = inicializa(TAMAÑO_REGISTRO);
+
+        Scanner scanner = new Scanner(System.in);
+        int opcion;
+
+        do {
+            opcion = menu(scanner);
+            switch (opcion) {
+                case 1:
+                    registraIncidencia(scanner, codigos, dnis, descripciones, finalizadas, observaciones);
+                    break;
+                case 2:
+                    modificaIncidencia(scanner, codigos, descripciones, finalizadas);
+                    break;
+                case 3:
+                    busquedaIncidenciaPorCodigo(scanner, codigos, dnis, descripciones, finalizadas, observaciones);
+                    break;
+                case 4:
+                    busquedaIncidenciasPorDNI(scanner, codigos, dnis, descripciones, finalizadas, observaciones);
+                    break;
+                case 5:
+                    resuelveIncidencia(scanner, codigos, finalizadas, observaciones);
+                    break;
+                case 6:
+                    muestraEstadoActual(codigos, dnis, descripciones, finalizadas, observaciones);
+                    break;
+                case 0:
+                    System.out.println("Saliendo...");
+                    break;
+                default:
+                    System.out.println("Opción no válida.");
+                    break;
+            }
+        } while (opcion != 0);
+    }
+
+    // --- MÉTODOS DE BÚSQUEDA (IMPLEMENTADOS SEGÚN EL NIVEL DEL PROFE) ---
+
+    /**
+     * Busca la posición de un código usando el bucle WHILE que busca.
+     * Devuelve el índice si lo encuentra, o el tamaño del array si no.
+     */
+    public static int buscaIncidenciaPorCodigo(int codigoBuscado, int[] codigos) {
+        boolean encontrado = false;
+        int i = 0;
+        while (i < codigos.length && !encontrado) {
+            if (codigos[i] == codigoBuscado) {
+                encontrado = true;
+            } else {
+                i++;
+            }
+        }
+        return i; 
+    }
+
+    /**
+     * Busca la primera posición vacía (donde el código es 0).
+     */
+    public static int buscaPosicionLibre(int[] codigos) {
+        boolean encontrado = false;
+        int i = 0;
+        while (i < codigos.length && !encontrado) {
+            if (codigos[i] == 0) {
+                encontrado = true;
+            } else {
+                i++;
+            }
+        }
+        return i;
+    }
+
+    /**
+     * Comprueba si hay una incidencia abierta para un DNI.
+     */
+    public static boolean existeIncidenciaAbiertaPorDNI(String dni, String[] dnis, boolean[] finalizadas) {
+        boolean encontrado = false;
+        int i = 0;
+        while (i < dnis.length && !encontrado) {
+            if (dnis[i].equals(dni) && !finalizadas[i]) {
+                encontrado = true;
+            } else {
+                i++;
+            }
+        }
+        return encontrado;
+    }
+
+    // --- MÉTODOS QUE DEBES RELLENAR TÚ ---
+
+    public static void registraIncidencia(Scanner scanner, int[] codigos, String[] dnis, String[] descripciones, boolean[] finalizadas, String[] observaciones) {
+        // Aquí debes usar buscaPosicionLibre y existeIncidenciaAbiertaPorDNI
+    }
+
+    public static void modificaIncidencia(Scanner scanner, int[] codigos, String[] descripciones, boolean[] finalizadas) {
+        // Aquí debes pedir código y usar buscaIncidenciaPorCodigo
+    }
+
+    public static void busquedaIncidenciaPorCodigo(Scanner scanner, int[] codigos, String[] dnis, String[] descripciones, boolean[] finalizadas, String[] observaciones) {
+        // Aquí pides el código, usas buscaIncidenciaPorCodigo y si existe (i < length) imprimes
+    }
+
+    public static void busquedaIncidenciasPorDNI(Scanner scanner, int[] codigos, String[] dnis, String[] descripciones, boolean[] finalizadas, String[] observaciones) {
+        // Aquí recorres con un FOR (porque puede haber varios) y comparas dnis[i].equals(dni)
+    }
+
+    public static void resuelveIncidencia(Scanner scanner, int[] codigos, boolean[] finalizadas, String[] observaciones) {
+        // Aquí buscas el código y cambias el estado de finalizadas y añades observaciones
+    }
+
+    public static void muestraEstadoActual(int[] codigos, String[] dnis, String[] descripciones, boolean[] finalizadas, String[] observaciones) {
+        // Recorrer con un FOR y mostrar si codigos[i] != 0
+    }
+
+    // --- UTILIDADES YA PREPARADAS ---
+
+    private static String[] inicializa(int tamaño) {
+        String[] aux = new String[tamaño];
+        for (int i = 0; i < tamaño; i++) {
+            aux[i] = "";
+        }
+        return aux;
+    }
+
+    private static int menu(Scanner scanner) {
+        System.out.println("\nINCIDENCIAS - MENÚ");
+        System.out.println("1. Registro");
+        System.out.println("2. Modificación");
+        System.out.println("3. Buscar por Código");
+        System.out.println("4. Buscar por DNI");
+        System.out.println("5. Resolver");
+        System.out.println("6. Estado Actual");
+        System.out.println("0. Salir");
+        System.out.print("Introduzca una opción... ");
+        int op = scanner.nextInt();
+        scanner.nextLine(); 
+        return op;
+    }
+}

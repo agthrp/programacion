@@ -1,0 +1,10 @@
+-- sql/init.sql
+CREATE DATABASE IF NOT EXISTS TiendaJuegos;
+USE TiendaJuegos;
+
+CREATE TABLE Juegos (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ titulo VARCHAR(100) NOT NULL,
+ precio DECIMAL(5,2) NOT NULL,
+ stock INT NOT NULL
+);
